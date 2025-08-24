@@ -1,0 +1,376 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    06/17/2025  10:15:02  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\sdes.obj TO .\Objects\sarthak PRINT (.\Listings\sarthak.m51
+>> )
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\sdes.obj (SDES)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_INIT)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDOPTR)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CSTPTR)
+
+
+LINK MAP OF MODULE:  .\Objects\sarthak (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     004EH     UNIT         ?DT?SDES
+            DATA    0056H     0014H     UNIT         _DATA_GROUP_
+            IDATA   006AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     0061H     UNIT         ?PR?_PERMUTE10TO8?SDES
+            CODE    08EDH     005FH     UNIT         ?C_INITSEG
+            CODE    094CH     0058H     UNIT         ?PR?_SDES_ENCRYPT?SDES
+            CODE    09A4H     0058H     UNIT         ?C?LIB_CODE
+            CODE    09FCH     0041H     UNIT         ?PR?_GENERATE_KEYS?SDES
+            CODE    0A3DH     003BH     UNIT         ?PR?_FK?SDES
+            CODE    0A78H     003AH     UNIT         ?PR?_PERMUTE8?SDES
+            CODE    0AB2H     0036H     UNIT         ?PR?_PERMUTE10?SDES
+            CODE    0AE8H     0035H     UNIT         ?PR?_PERMUTE4?SDES
+            CODE    0B1DH     002FH     UNIT         ?PR?_SBOX_LOOKUP?SDES
+            CODE    0B4CH     0026H     UNIT         ?PR?_EXPAND_PERMUTE?SDES
+            CODE    0B72H     0021H     UNIT         ?PR?_LEFT_SHIFT_5?SDES
+            CODE    0B93H     000DH     UNIT         ?PR?MAIN?SDES
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\sarthak (?C_STARTUP)
+
+
+SEGMENT                            DATA_GROUP 
+  +--> CALLED SEGMENT            START    LENGTH
+------------------------------------------------
+?C_C51STARTUP                    -----    -----
+  +--> ?PR?MAIN?SDES
+  +--> ?C_INITSEG
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/17/2025  10:15:02  PAGE 2
+
+
+
+?PR?MAIN?SDES                    -----    -----
+  +--> ?PR?_SDES_ENCRYPT?SDES
+
+?PR?_SDES_ENCRYPT?SDES           0056H    0005H
+  +--> ?PR?_GENERATE_KEYS?SDES
+  +--> ?PR?_PERMUTE8?SDES
+  +--> ?PR?_FK?SDES
+
+?PR?_GENERATE_KEYS?SDES          005BH    000AH
+  +--> ?PR?_PERMUTE10?SDES
+  +--> ?PR?_PERMUTE10TO8?SDES
+
+?PR?_PERMUTE10TO8?SDES           0065H    0005H
+  +--> ?PR?_LEFT_SHIFT_5?SDES
+
+?PR?_PERMUTE8?SDES               005BH    0005H
+
+?PR?_FK?SDES                     005BH    0001H
+  +--> ?PR?_EXPAND_PERMUTE?SDES
+  +--> ?PR?_SBOX_LOOKUP?SDES
+  +--> ?PR?_PERMUTE4?SDES
+
+?PR?_SBOX_LOOKUP?SDES            005CH    0001H
+
+?PR?_PERMUTE4?SDES               005CH    0003H
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\sarthak (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0800H         SEGMENT       ?C_C51STARTUP
+  I:006AH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0803H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0800H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/17/2025  10:15:02  PAGE 3
+
+
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0800H         LINE#         133
+  C:0802H         LINE#         134
+  C:0803H         LINE#         135
+  C:0804H         LINE#         136
+  C:0806H         LINE#         185
+  C:0809H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        SDES
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:0008H         PUBLIC        S0
+  D:0018H         PUBLIC        S1
+  D:0028H         PUBLIC        P4
+  C:08ADH         PUBLIC        _permute10to8
+  D:002CH         PUBLIC        P8
+  D:0034H         PUBLIC        EP
+  C:094CH         PUBLIC        _sdes_encrypt
+  C:0B93H         PUBLIC        main
+  D:003CH         PUBLIC        P10
+  C:0AE8H         PUBLIC        _permute4
+  C:0B1DH         PUBLIC        _sbox_lookup
+  C:0A78H         PUBLIC        _permute8
+  C:0B72H         PUBLIC        _left_shift_5
+  D:0046H         PUBLIC        IP1
+  C:0A3DH         PUBLIC        _fk
+  D:004EH         PUBLIC        IP_INV
+  C:0AB2H         PUBLIC        _permute10
+  C:0B4CH         PUBLIC        _expand_permute
+  C:09FCH         PUBLIC        _generate_keys
+  -------         PROC          _PERMUTE8
+  D:0007H         SYMBOL        input
+  D:005CH         SYMBOL        perm
+  D:005FH         SYMBOL        n
+  -------         DO            
+  D:0005H         SYMBOL        i
+  D:0006H         SYMBOL        output
+  -------         ENDDO         
+  C:0A78H         LINE#         28
+  C:0A7EH         LINE#         29
+  C:0A80H         LINE#         30
+  C:0A87H         LINE#         31
+  C:0A8BH         LINE#         32
+  C:0AACH         LINE#         33
+  C:0AAFH         LINE#         34
+  C:0AB1H         LINE#         35
+  -------         ENDPROC       _PERMUTE8
+  -------         PROC          _PERMUTE10
+  D:0004H         SYMBOL        input
+  -------         DO            
+  D:0001H         SYMBOL        i
+  D:0002H         SYMBOL        output
+  -------         ENDDO         
+  C:0AB2H         LINE#         38
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/17/2025  10:15:02  PAGE 4
+
+
+  C:0AB6H         LINE#         40
+  C:0AB9H         LINE#         41
+  C:0ABAH         LINE#         42
+  C:0AC1H         LINE#         43
+  C:0ADFH         LINE#         44
+  C:0AE3H         LINE#         45
+  C:0AE7H         LINE#         46
+  -------         ENDPROC       _PERMUTE10
+  -------         PROC          L?0044
+  -------         ENDPROC       L?0044
+  -------         PROC          _PERMUTE10TO8
+  D:0065H         SYMBOL        input
+  D:0067H         SYMBOL        perm
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0005H         SYMBOL        output
+  -------         ENDDO         
+  C:08ADH         LINE#         49
+  C:08B7H         LINE#         50
+  C:08B9H         LINE#         51
+  C:08BAH         LINE#         52
+  C:08BEH         LINE#         53
+  C:08E6H         LINE#         54
+  C:08EAH         LINE#         55
+  C:08ECH         LINE#         56
+  -------         ENDPROC       _PERMUTE10TO8
+  -------         PROC          _PERMUTE4
+  D:0007H         SYMBOL        input
+  D:005CH         SYMBOL        perm
+  -------         DO            
+  D:0005H         SYMBOL        i
+  D:0006H         SYMBOL        output
+  -------         ENDDO         
+  C:0AE8H         LINE#         59
+  C:0AEEH         LINE#         60
+  C:0AF0H         LINE#         61
+  C:0AF1H         LINE#         62
+  C:0AF5H         LINE#         63
+  C:0B16H         LINE#         64
+  C:0B1AH         LINE#         65
+  C:0B1CH         LINE#         66
+  -------         ENDPROC       _PERMUTE4
+  -------         PROC          _LEFT_SHIFT_5
+  D:0007H         SYMBOL        val
+  D:0005H         SYMBOL        shifts
+  C:0B72H         LINE#         69
+  C:0B72H         LINE#         70
+  C:0B75H         LINE#         71
+  C:0B92H         LINE#         72
+  -------         ENDPROC       _LEFT_SHIFT_5
+  -------         PROC          _GENERATE_KEYS
+  D:0006H         SYMBOL        key
+  D:005DH         SYMBOL        K1
+  D:0060H         SYMBOL        K2
+  -------         DO            
+  D:0004H         SYMBOL        perm
+  D:0063H         SYMBOL        left
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/17/2025  10:15:02  PAGE 5
+
+
+  D:0064H         SYMBOL        right
+  -------         ENDDO         
+  C:09FCH         LINE#         75
+  C:0A02H         LINE#         79
+  C:0A05H         LINE#         80
+  C:0A0CH         LINE#         81
+  C:0A1AH         LINE#         82
+  C:0A1FH         LINE#         85
+  C:0A21H         LINE#         86
+  C:0A21H         LINE#         87
+  C:0A2EH         LINE#         90
+  C:0A30H         LINE#         91
+  C:0A30H         LINE#         92
+  -------         ENDPROC       _GENERATE_KEYS
+  -------         PROC          _EXPAND_PERMUTE
+  D:0007H         SYMBOL        half
+  -------         DO            
+  D:0005H         SYMBOL        i
+  D:0006H         SYMBOL        output
+  -------         ENDDO         
+  C:0B4CH         LINE#         96
+  C:0B4CH         LINE#         97
+  C:0B4EH         LINE#         98
+  C:0B4FH         LINE#         99
+  C:0B53H         LINE#         100
+  C:0B6BH         LINE#         101
+  C:0B6FH         LINE#         102
+  C:0B71H         LINE#         103
+  -------         ENDPROC       _EXPAND_PERMUTE
+  -------         PROC          _SBOX_LOOKUP
+  D:0007H         SYMBOL        input
+  D:0001H         SYMBOL        sbox
+  -------         DO            
+  D:0006H         SYMBOL        row
+  D:005CH         SYMBOL        col
+  -------         ENDDO         
+  C:0B1DH         LINE#         106
+  C:0B1DH         LINE#         107
+  C:0B2AH         LINE#         108
+  C:0B31H         LINE#         109
+  C:0B4BH         LINE#         110
+  -------         ENDPROC       _SBOX_LOOKUP
+  -------         PROC          _FK
+  D:005BH         SYMBOL        left
+  D:0007H         SYMBOL        right
+  D:0003H         SYMBOL        subkey
+  -------         DO            
+  D:0007H         SYMBOL        expd
+  D:0006H         SYMBOL        temp
+  D:0005H         SYMBOL        l4
+  D:0004H         SYMBOL        r4
+  D:0005H         SYMBOL        s0v
+  D:0007H         SYMBOL        s1v
+  D:0007H         SYMBOL        comb
+  -------         ENDDO         
+  C:0A3DH         LINE#         113
+  C:0A41H         LINE#         114
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/17/2025  10:15:02  PAGE 6
+
+
+  C:0A44H         LINE#         115
+  C:0A47H         LINE#         116
+  C:0A4BH         LINE#         117
+  C:0A4FH         LINE#         118
+  C:0A5CH         LINE#         119
+  C:0A65H         LINE#         120
+  C:0A6CH         LINE#         121
+  C:0A77H         LINE#         122
+  -------         ENDPROC       _FK
+  -------         PROC          _SDES_ENCRYPT
+  D:0056H         SYMBOL        pt
+  D:0004H         SYMBOL        key
+  -------         DO            
+  D:0057H         SYMBOL        K1
+  D:0058H         SYMBOL        K2
+  D:0006H         SYMBOL        ip
+  D:0007H         SYMBOL        l
+  D:0059H         SYMBOL        r
+  D:0006H         SYMBOL        t
+  D:0007H         SYMBOL        l2
+  D:005AH         SYMBOL        r2
+  D:0007H         SYMBOL        t2
+  D:0007H         SYMBOL        pre
+  -------         ENDDO         
+  C:094CH         LINE#         125
+  C:094EH         LINE#         129
+  C:0964H         LINE#         132
+  C:0974H         LINE#         133
+  C:0979H         LINE#         134
+  C:097EH         LINE#         137
+  C:0986H         LINE#         138
+  C:0988H         LINE#         139
+  C:098AH         LINE#         142
+  C:0991H         LINE#         143
+  C:0998H         LINE#         146
+  -------         ENDPROC       _SDES_ENCRYPT
+  -------         PROC          MAIN
+  -------         DO            
+  D:0007H         SYMBOL        plaintext
+  D:0004H         SYMBOL        key
+  D:0007H         SYMBOL        ciphertext
+  -------         ENDDO         
+  C:0B93H         LINE#         150
+  C:0B93H         LINE#         151
+  C:0B95H         LINE#         152
+  C:0B99H         LINE#         155
+  C:0B9CH         LINE#         156
+  C:0B9EH         LINE#         157
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        SDES
+
+  -------         MODULE        ?C?CLDPTR
+  C:09A4H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?CLDOPTR
+  C:09BDH         PUBLIC        ?C?CLDOPTR
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/17/2025  10:15:02  PAGE 7
+
+
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?CSTPTR
+  C:09EAH         PUBLIC        ?C?CSTPTR
+  -------         ENDMOD        ?C?CSTPTR
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 02CAH BYTE (34%) *
+******************************************************************************
+
+Program Size: data=107.0 xdata=0 code=931
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

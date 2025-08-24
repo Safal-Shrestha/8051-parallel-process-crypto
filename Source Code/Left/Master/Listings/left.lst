@@ -1,0 +1,164 @@
+C51 COMPILER V9.60.7.0   LEFT                                                              07/19/2025 19:56:49 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE LEFT
+OBJECT MODULE PLACED IN .\Objects\left.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE left.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\..\common) DEBUG OBJECTEXTEND 
+                    -PRINT(.\Listings\left.lst) TABS(2) OBJECT(.\Objects\left.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          #include "lcd.h"
+   3          #include "keypad.h"
+   4          
+   5          #define ENCRYPT 0
+   6          #define DECRYPT 1
+   7          
+   8          sbit s2_lcd_enable = P3^4; //0=lcd 1=s2
+   9          sbit s2_direction = P3^5;  //0=master-to-slave 1=slave-to-master 
+  10          sbit slaveMode = P3^3; //tells slaves whether to encrypt or decrypt byte; 0=encrypt 1=decrypt
+  11          
+  12          sbit RDY2 = P3^2;
+  13          sbit RDY1 = P3^5;
+  14          
+  15          int j;
+  16          int processMode; //0=Encrypt 1=Decrypt
+  17          char processedBytes[16];
+  18          
+  19          unsigned char receiveFromSlave1()
+  20          {
+  21   1        while (RDY1 == 0);
+  22   1        return P0;
+  23   1      }
+  24          
+  25          
+  26          unsigned char receiveFromSlave2()
+  27          {
+  28   1        while( RDY2 == 0);
+  29   1        return P1;
+  30   1      }
+  31          
+  32          
+  33          void initEncrypt()
+  34          {
+  35   1        slaveMode = ENCRYPT;
+  36   1        s2_lcd_enable = 1;
+  37   1        
+  38   1        delay(20);
+  39   1        for(j = 0; dataBytes[j] != '\0'; j+=2)
+  40   1        {
+  41   2          s2_direction = 0;
+  42   2          P0 = dataBytes[j];
+  43   2          P1 = dataBytes[j+1];
+  44   2          
+  45   2          s2_direction = 1;
+  46   2          processedBytes[j] = receiveFromSlave1();
+  47   2          processedBytes[j+1] = receiveFromSlave2();
+  48   2        }
+  49   1        s2_lcd_enable = 0;
+  50   1      }
+  51          
+  52          
+  53          void initDecrypt()
+  54          {
+C51 COMPILER V9.60.7.0   LEFT                                                              07/19/2025 19:56:49 PAGE 2   
+
+  55   1        slaveMode = DECRYPT;
+  56   1        s2_lcd_enable = 1;
+  57   1        delay(20);
+  58   1        for(j = 0; j<i; j+=2)
+  59   1        {
+  60   2          s2_direction = 0;
+  61   2          P0 = dataBytes[j];
+  62   2          P1 = dataBytes[j+1];
+  63   2          
+  64   2          s2_direction = 1;
+  65   2          processedBytes[j] = receiveFromSlave1();
+  66   2          processedBytes[j+1] = receiveFromSlave2();
+  67   2        }
+  68   1        s2_lcd_enable = 0;
+  69   1      }
+  70          
+  71          
+  72          void uartInit()
+  73          {
+  74   1          TMOD = 0x20;   // Timer1 Mode2: 8-bit auto-reload
+  75   1          TH1 = 0xFD;     // Baud rate 9600 for 11.0592MHz
+  76   1          SCON = 0x50;    // 8-bit UART mode, REN enabled
+  77   1          TR1 = 1;        // Start Timer1
+  78   1      }
+  79          
+  80          void uartTx(unsigned char ch)
+  81          {
+  82   1          SBUF = ch;
+  83   1          while (TI == 0); // Wait for transmit complete
+  84   1          TI = 0;          // Clear transmit interrupt flag
+  85   1      }
+  86          
+  87          void uartSendString(char* str)
+  88          {
+  89   1          int k = 0;
+  90   1          while (str[k] != '\0') {
+  91   2              uartTx(str[k]);
+  92   2              k++;
+  93   2          }
+  94   1      }
+  95          
+  96          void main(void){
+  97   1        s2_lcd_enable = 0;
+  98   1        delay(10);
+  99   1        initLCD();
+ 100   1        uartInit();
+ 101   1        
+ 102   1        
+ 103   1        lcd_print("Welcome");
+ 104   1      
+ 105   1          // Enable slave 2 for initial data
+ 106   1          s2_lcd_enable = 1;
+ 107   1          s2_direction = 0;
+ 108   1          P1 = 0xFF;
+ 109   1      
+ 110   1          s2_lcd_enable = 0;      // Enable LCD 
+ 111   1          delay(10);
+ 112   1            
+ 113   1          while (1){      
+ 114   2            scan_keypad();
+ 115   2            if(readEnterButton != 0)
+ 116   2            {
+C51 COMPILER V9.60.7.0   LEFT                                                              07/19/2025 19:56:49 PAGE 3   
+
+ 117   3              break;
+ 118   3            }
+ 119   2          }
+ 120   1          
+ 121   1          clrscr();
+ 122   1          if(processMode == ENCRYPT)
+ 123   1          {
+ 124   2            dispEncrypt();
+ 125   2            initEncrypt();
+ 126   2            lcd_print(processedBytes);
+ 127   2            uartSendString(processedBytes);
+ 128   2          }
+ 129   1          else if(processMode == DECRYPT)
+ 130   1          {
+ 131   2              dispDecrypt();
+ 132   2              initDecrypt();
+ 133   2          }
+ 134   1          
+ 135   1          delay(100);
+ 136   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1084    ----
+   CONSTANT SIZE    =     30    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     40       6
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

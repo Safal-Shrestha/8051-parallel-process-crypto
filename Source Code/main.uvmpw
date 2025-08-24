@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<ProjectWorkspace xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_mpw.xsd">
+
+  <SchemaVersion>1.0</SchemaVersion>
+
+  <Header>### uVision Project, (C) Keil Software</Header>
+
+  <WorkspaceName>WorkSpace</WorkspaceName>
+
+  <project>
+    <PathAndName>.\Left\Master\left.uvproj</PathAndName>
+    <NodeIsActive>1</NodeIsActive>
+    <NodeIsExpanded>1</NodeIsExpanded>
+  </project>
+
+  <project>
+    <PathAndName>.\Left\S1\s1.uvproj</PathAndName>
+  </project>
+
+  <project>
+    <PathAndName>.\Right\right.uvproj</PathAndName>
+  </project>
+
+  <project>
+    <PathAndName>.\Left\S2\s2.uvproj</PathAndName>
+  </project>
+
+</ProjectWorkspace>

@@ -1,0 +1,186 @@
+C51 COMPILER V9.60.7.0   SDES                                                              06/17/2025 10:15:02 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE SDES
+OBJECT MODULE PLACED IN .\Objects\sdes.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE sdes.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\sdes
+                    -.lst) TABS(2) OBJECT(.\Objects\sdes.obj)
+
+line level    source
+
+   1          
+   2          #include <REG51.H>
+   3          #include <stdio.h>
+   4          
+   5          /* --- Permutation arrays --- */
+   6          #define IP_SIZE     8
+   7          #define IP_INV_SIZE 8
+   8          #define P10_SIZE    10
+   9          #define P8_SIZE     8
+  10          #define EP_SIZE     8
+  11          
+  12          const unsigned char P10[P10_SIZE]   = {3, 5, 2, 7, 4,10, 1, 9, 8, 6};
+  13          const unsigned char P8[P8_SIZE]     = {6, 3, 7, 4, 8, 5,10, 9};
+  14          const unsigned char IP1[IP_SIZE]    = {2, 6, 3, 1, 4, 8, 5, 7};
+  15          const unsigned char IP_INV[IP_INV_SIZE] = {4, 1, 3, 5, 7, 2, 8, 6};  // Correct inverse of IP
+  16          const unsigned char EP[EP_SIZE]     = {4, 1, 2, 3, 2, 3, 4, 1};
+  17          const unsigned char P4[4]           = {2, 4, 3, 1};
+  18          
+  19          /* --- S-boxes --- */
+  20          const unsigned char S0[4][4] = {
+  21            {1,0,3,2}, {3,2,1,0}, {0,2,1,3}, {3,1,3,2}
+  22          };
+  23          const unsigned char S1[4][4] = {
+  24            {0,1,2,3}, {2,0,1,3}, {3,0,1,0}, {2,1,0,3}
+  25          };
+  26          
+  27          /* --- 8-bit permutation (IP/IP_INV) --- */
+  28          unsigned char permute8(unsigned char input, const unsigned char *perm, unsigned char n) {
+  29   1          unsigned char i, output = 0;
+  30   1          for(i = 0; i < n; i++) {
+  31   2              output <<= 1;
+  32   2              output |= (input >> (8 - perm[i])) & 0x01;
+  33   2          }
+  34   1          return output;
+  35   1      }
+  36          
+  37          /* --- 10-bit permutation (P10) --- */
+  38          unsigned short permute10(unsigned short input) {
+  39   1          unsigned char i;
+  40   1          unsigned short output = 0;
+  41   1          for(i = 0; i < P10_SIZE; i++) {
+  42   2              output <<= 1;
+  43   2              output |= (input >> (10 - P10[i])) & 0x01;
+  44   2          }
+  45   1          return output;
+  46   1      }
+  47          
+  48          /* --- 10-to-8 bit permutation (P8) --- */
+  49          unsigned char permute10to8(unsigned short input, const unsigned char *perm) {
+  50   1          unsigned char i, output = 0;
+  51   1          for(i = 0; i < P8_SIZE; i++) {
+  52   2              output <<= 1;
+  53   2              output |= (input >> (10 - perm[i])) & 0x01;
+  54   2          }
+C51 COMPILER V9.60.7.0   SDES                                                              06/17/2025 10:15:02 PAGE 2   
+
+  55   1          return output;
+  56   1      }
+  57          
+  58          /* --- 4-bit permutation (P4) --- */
+  59          unsigned char permute4(unsigned char input, const unsigned char *perm) {
+  60   1          unsigned char i, output = 0;
+  61   1          for(i = 0; i < 4; i++) {
+  62   2              output <<= 1;
+  63   2              output |= (input >> (4 - perm[i])) & 0x01;
+  64   2          }
+  65   1          return output;
+  66   1      }
+  67          
+  68          /* --- Left rotate 5 bits --- */
+  69          unsigned char left_shift_5(unsigned char val, unsigned char shifts) {
+  70   1          val &= 0x1F;
+  71   1          return ((val << shifts) | (val >> (5 - shifts))) & 0x1F;
+  72   1      }
+  73          
+  74          /* --- Generate subkeys K1, K2 --- */
+  75          void generate_keys(unsigned short key, unsigned char *K1, unsigned char *K2) {
+  76   1          unsigned short perm;
+  77   1          unsigned char left, right;
+  78   1      
+  79   1          key &= 0x03FF;            // use only 10 bits
+  80   1          perm = permute10(key);
+  81   1          left  = (perm >> 5) & 0x1F;
+  82   1          right = perm & 0x1F;
+  83   1      
+  84   1          // Round 1 shifts and P8
+  85   1          left  = left_shift_5(left, 1);
+  86   1          right = left_shift_5(right, 1);
+  87   1          *K1   = permute10to8((left << 5) | right, P8);
+  88   1      
+  89   1          // Round 2 shifts and P8
+  90   1          left  = left_shift_5(left, 2);
+  91   1          right = left_shift_5(right, 2);
+  92   1          *K2   = permute10to8((left << 5) | right, P8);
+  93   1      }
+  94          
+  95          /* --- Expand & permute 4?8 bits (EP) --- */
+  96          unsigned char expand_permute(unsigned char half) {
+  97   1          unsigned char i, output = 0;
+  98   1          for(i = 0; i < EP_SIZE; i++) {
+  99   2              output <<= 1;
+ 100   2              output |= (half >> (4 - EP[i])) & 0x01;
+ 101   2          }
+ 102   1          return output;
+ 103   1      }
+ 104          
+ 105          /* --- S-box lookup --- */
+ 106          unsigned char sbox_lookup(unsigned char input, const unsigned char sbox[4][4]) {
+ 107   1          unsigned char row = ((input & 0x08) >> 2) | (input & 0x01);
+ 108   1          unsigned char col = (input >> 1) & 0x03;
+ 109   1          return sbox[row][col];
+ 110   1      }
+ 111          
+ 112          /* --- Fk function --- */
+ 113          unsigned char fk(unsigned char left, unsigned char right, unsigned char subkey) {
+ 114   1          unsigned char expd  = expand_permute(right);
+ 115   1          unsigned char temp  = expd ^ subkey;
+ 116   1          unsigned char l4    = (temp >> 4) & 0x0F;
+C51 COMPILER V9.60.7.0   SDES                                                              06/17/2025 10:15:02 PAGE 3   
+
+ 117   1          unsigned char r4    = temp & 0x0F;
+ 118   1          unsigned char s0v   = sbox_lookup(l4, S0);
+ 119   1          unsigned char s1v   = sbox_lookup(r4, S1);
+ 120   1          unsigned char comb  = (s0v << 2) | s1v;
+ 121   1          return left ^ permute4(comb, P4);
+ 122   1      }
+ 123          
+ 124          /* --- S-DES encryption of one byte --- */
+ 125          unsigned char sdes_encrypt(unsigned char pt, unsigned short key) {
+ 126   1          unsigned char K1, K2;
+ 127   1          unsigned char ip, l, r, t, l2, r2, t2, pre;
+ 128   1      
+ 129   1          generate_keys(key, &K1, &K2);
+ 130   1      
+ 131   1          // Initial permutation
+ 132   1          ip = permute8(pt, IP1, IP_SIZE);
+ 133   1          l  = (ip >> 4) & 0x0F;
+ 134   1          r  = ip & 0x0F;
+ 135   1      
+ 136   1          // Round 1
+ 137   1          t  = fk(l, r, K1);
+ 138   1          l2 = r;
+ 139   1          r2 = t;
+ 140   1      
+ 141   1          // Round 2
+ 142   1          t2 = fk(l2, r2, K2);
+ 143   1          pre = (t2 << 4) | r2;
+ 144   1      
+ 145   1          // Inverse IP
+ 146   1          return permute8(pre, IP_INV, IP_INV_SIZE);
+ 147   1      }
+ 148          
+ 149          /* --- Main for 8051 --- */
+ 150          void main(void) {
+ 151   1          unsigned char plaintext  = 0x6B;   // input byte
+ 152   1          unsigned short key       = 0x28E;  // 10-bit key 1010001110
+ 153   1          unsigned char ciphertext;
+ 154   1      
+ 155   1          ciphertext = sdes_encrypt(plaintext, key);
+ 156   1          P1 = ciphertext;  // expected 0x6F
+ 157   1          while(1);
+ 158   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    605    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     78      30
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

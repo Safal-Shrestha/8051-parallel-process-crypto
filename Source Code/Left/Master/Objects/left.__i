@@ -1,0 +1,1 @@
+"left.c" OPTIMIZE (8,SPEED) BROWSE INCDIR(..\..\common) DEBUG OBJECTEXTEND PRINT(.\Listings\left.lst) TABS (2) OBJECT(.\Objects\left.obj)
